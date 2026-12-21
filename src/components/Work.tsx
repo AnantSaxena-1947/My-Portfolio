@@ -18,6 +18,20 @@ const projectsData = [
     category: "Disease Risk Assessment",
     tools: "Python, Machine Learning, Flask, AWS",
     image: "/images/placeholder.webp"
+  },
+  {
+    title: "COBOL-GPT",
+    category: "Ask a COBOL Codebase Questions",
+    tools: "Python, JavaScript, Go, LLMs, Line-Level Citations",
+    image: "/images/cobol-gpt.webp",
+    link: "https://anantsaxena-1947.github.io/cobol-gpt-demo/"
+  },
+  {
+    title: "PulseCheck",
+    category: "Uptime Monitoring with an AI Agent",
+    tools: "Python, AWS Lambda, DynamoDB, EventBridge, Bedrock AgentCore, CDK",
+    image: "/images/pulsecheck.webp",
+    link: "https://anantsaxena-1947.github.io/pulsecheck/"
   }
 ];
 
@@ -82,7 +96,7 @@ const Work = () => {
                 <h4>Tools and features</h4>
                 <p>{project.tools}</p>
               </div>
-              <WorkImage image={project.image} alt={project.title} />
+              <WorkImage image={project.image} alt={project.title} link={project.link} />
             </div>
           ))}
         </div>
