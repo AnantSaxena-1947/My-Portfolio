@@ -3,7 +3,8 @@ import * as THREE from "three";
 import setCharacter from "./utils/character";
 import setLighting from "./utils/lighting";
 import { useLoading } from "../../context/LoadingProvider";
-import { armTracking } from "../utils/GsapScroll";
+import gsap from "gsap";
+import { armTracking, setAllTimeline } from "../utils/GsapScroll";
 import handleResize from "./utils/resizeUtils";
 import {
   handleMouseMove,
@@ -86,6 +87,11 @@ const Scene = () => {
             handleResize(renderer, camera, canvasDiv, character)
           );
         }
+      }).catch(() => {
+        // No character: open the site anyway, with the parts its timeline reveals.
+        setAllTimeline();
+        gsap.set(".what-box-in", { display: "flex" });
+        progress.loaded();
       });
 
       let mouse = { x: 0, y: 0 },
@@ -119,10 +125,20 @@ const Scene = () => {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
+      // Skip all 3D work while the character is scrolled off screen.
+      let isVisible = true;
+      const visibility = new IntersectionObserver(
+        ([entry]) => (isVisible = entry.isIntersecting),
+        { rootMargin: "-1px" }
+      );
+      visibility.observe(canvasDiv.current);
+
+      let frame = 0;
       const animate = () => {
-        requestAnimationFrame(animate);
+        frame = requestAnimationFrame(animate);
 
         const delta = clock.getDelta();
+        if (!isVisible) return;
         if (mixer) {
           mixer.update(delta);
         }
@@ -186,6 +202,8 @@ const Scene = () => {
       animate();
       return () => {
         clearTimeout(debounce);
+        cancelAnimationFrame(frame);
+        visibility.disconnect();
         scene.clear();
         renderer.dispose();
         window.removeEventListener("resize", () =>

@@ -59,6 +59,7 @@
 }
 .loading-clicked {
   transition-delay: 0ms;
+  transition-duration: 0.5s;
   transition-timing-function: cubic-bezier(0.33, 0.11, 1, 0.72);
   transform: scale(1);
   min-width: calc(100vw + 5000px);
@@ -119,7 +120,7 @@
 }
 .loading-clicked .loading-content2 {
   opacity: 0;
-  transition: 0.5s;
+  transition: 0.3s;
 }
 
 .loading-content span {
@@ -160,7 +161,7 @@
   overflow: visible;
 }
 .loading-clicked .loading-content2 span {
-  transition: 1s;
+  transition: 0.4s;
   transform: translateY(100px);
   opacity: 0;
 }
@@ -178,6 +179,7 @@
 
 .loading-complete .loading-container {
   max-width: 0px;
+  transition: 0.3s;
 }
 .loading-header {
   width: var(--cWidth);
@@ -214,7 +216,6 @@
 }
 .loading-complete .loading-box {
   animation: blinkDone 0.3s forwards;
-  animation-delay: 1s;
   opacity: 1;
 }
 @keyframes blinkDone {
