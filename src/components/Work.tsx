@@ -8,18 +8,6 @@ gsap.registerPlugin(useGSAP);
 
 const projectsData = [
   {
-    title: "Finpredict",
-    category: "Stock Market Prediction",
-    tools: "Python, LSTM, RNN, Deep Learning",
-    image: "/images/placeholder.webp"
-  },
-  {
-    title: "Health Mitra",
-    category: "Disease Risk Assessment",
-    tools: "Python, Machine Learning, Flask, AWS",
-    image: "/images/placeholder.webp"
-  },
-  {
     title: "COBOL-GPT",
     category: "Ask a COBOL Codebase Questions",
     tools: "Python, JavaScript, Go, LLMs, Line-Level Citations",
@@ -48,7 +36,11 @@ const Work = () => {
     const parentWidth = box[0].parentElement!.getBoundingClientRect().width;
     let padding: number =
       parseInt(window.getComputedStyle(box[0]).padding) / 2;
-    translateX = rect.width * box.length - (rectLeft + parentWidth) + padding;
+    // Zero when every card already fits, so the row doesn't slide right instead.
+    translateX = Math.max(
+      0,
+      rect.width * box.length - (rectLeft + parentWidth) + padding
+    );
   }
 
   setTranslateX();
