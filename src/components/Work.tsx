@@ -20,6 +20,13 @@ const projectsData = [
     tools: "Python, AWS Lambda, DynamoDB, EventBridge, Bedrock AgentCore, CDK",
     image: "/images/pulsecheck.webp",
     link: "https://anantsaxena-1947.github.io/pulsecheck/"
+  },
+  {
+    title: "DataSentinel",
+    category: "AI Agents for Warehouse Data Quality",
+    tools: "Python, LangGraph, Go, React, PostgreSQL, Human Approval Before Fixes",
+    image: "/images/datasentinel.webp",
+    link: "https://anantsaxena-1947.github.io/datasentinel/"
   }
 ];
 
